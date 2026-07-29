@@ -61,7 +61,7 @@ module SolidusMarketplace
           @orders = @search.result
 
           supplier_earnings_map = @orders.map(&:supplier_earnings_map)
-          grouped_suppliers_map = supplier_earnings_map.flatten.group_by(&:name).values
+          grouped_suppliers_map = supplier_earnings_map.flatten.group_by { |earning| earning[:name] }.values
           grouped_earnings = grouped_suppliers_map.map do |gs|
             h = {}
             h[:name] = nil
