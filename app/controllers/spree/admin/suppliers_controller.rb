@@ -7,8 +7,10 @@ module Spree
       private
 
       def set_address
-        @object.address = Spree::Address.immutable_merge(@object.address,
-                                                         permitted_resource_params.delete(:address_attributes))
+        address_attributes = permitted_resource_params.delete(:address_attributes)
+        return if address_attributes.blank?
+
+        @object.address = Spree::Address.immutable_merge(@object.address, address_attributes)
       end
 
       def build_address
@@ -17,7 +19,7 @@ module Spree
 
       def collection
         params[:q] ||= {}
-        @search = Spree::Supplier.search(params[:q])
+        @search = Spree::Supplier.ransack(params[:q])
         @collection = @search.result.includes(:admins).page(params[:page]).
           per(Spree::Config[:orders_per_page])
       end

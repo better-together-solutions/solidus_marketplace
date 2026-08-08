@@ -10,6 +10,10 @@ class CreateSpreeSupplierVariants < SolidusSupport::Migration[4.2]
       t.timestamps
     end
 
+    # Migrates any pre-existing direct product->supplier assignment into the new
+    # join table before dropping the column below. No-op on a fresh install where
+    # spree_products.supplier_id was just added earlier in this same migration run;
+    # only matters if this extension was previously installed with data present.
     Spree::Product.where.not(supplier_id: nil).each do |product|
       product.add_supplier! product.supplier_id
     end

@@ -24,10 +24,12 @@ module SolidusMarketplace
       end
 
       def running_migrations?
-        options.auto_run_migrations? || begin
-          response = ask 'Would you like to run the migrations now? [Y/n]'
-          ['', 'y'].include? response.downcase
-        end
+        return true if options.auto_run_migrations?
+
+        response = ask 'Would you like to run the migrations now? [Y/n]'
+        return false if response.nil?
+
+        ['', 'y'].include? response.downcase
       end
     end
   end
