@@ -8,10 +8,14 @@ gem 'solidus', "~> 4.1"
 # Needed to help Bundler figure out how to resolve dependencies,
 # otherwise it takes forever to resolve them.
 # See https://github.com/bundler/bundler/issues/6677
-gem 'rails', '~> 7.0'
+gem 'rails', '~> 8.0'
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", "~> 5.0"
+# solidus_dev_support (even latest 2.12.0) caps puma < 7.0, which keeps this
+# below the fixed version for CVE-2026-47736/CVE-2026-47737 (>= 7.2.1 needed).
+# Only affects the dev/test dummy app server, never exposed to real traffic.
+# Revisit once solidus_dev_support lifts its own puma ceiling.
+gem "puma", "~> 6.0"
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
@@ -32,7 +36,7 @@ gem "responders"
 gem "canonical-rails"
 gem "solidus_support"
 gem "truncate_html"
-gem "view_component", "~> 3.0"
+gem "view_component", ">= 3.0"
 
 # gem 'solidus_reports', github: 'solidusio-contrib/solidus_reports'
 
