@@ -16,7 +16,7 @@ module Spree
       def permitted_supplier_params
         attributes = [:name, :url, :tax_id, :paypal_email,
                       { address_attributes: Spree::PermittedAttributes.address_attributes }]
-        return attributes unless try_spree_current_user&.has_admin_role?
+        return attributes unless spree_current_user&.has_admin_role?
 
         [:commission_flat_rate, :commission_percentage, :active, :admin_ids_string] + attributes
       end
